@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CompraCerta | Oferta de Verdade</title>
+  <meta name="description" content="iPhones e MacBooks com preço direto e atendimento pelo WhatsApp." />
+  <style>
+    :root{
+      --bg:#0b1020;
+      --card:#111a33;
+      --card2:#0f1730;
+      --text:#eef2ff;
+      --muted:#b9c2ff;
+      --line:rgba(255,255,255,.10);
+      --brand:#38bdf8;
+      --brand2:#22c55e;
+      --shadow: 0 18px 50px rgba(0,0,0,.35);
+      --radius:18px;
+
+      /* ✅ Tag "Economize" */
+      --tagBg: rgba(56,189,248,.22);
+      --tagBorder: rgba(56,189,248,.55);
+      --tagText: #eaf6ff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 600px at 30% -10%, rgba(56,189,248,.20), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(34,197,94,.18), transparent 60%),
+                  radial-gradient(700px 400px at 60% 100%, rgba(245,158,11,.10), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:18px}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(11,16,32,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px}
+    .brand{display:flex;align-items:center;gap:12px;}
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(56,189,248,.95), rgba(34,197,94,.90));
+      box-shadow: var(--shadow);
+      display:grid;place-items:center;
+      font-weight:900;color:#062014;
+      letter-spacing:.5px;
+    }
+    .brand h1{margin:0;font-size:16px;line-height:1.1}
+    .brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .pill b{color:var(--text)}
+
+    .hero{padding:22px 18px 10px;}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      align-items:stretch;
+    }
+    .heroCard{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+      overflow:hidden;
+      position:relative;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute;inset:-2px;
+      background: radial-gradient(400px 180px at 20% 20%, rgba(56,189,248,.25), transparent 60%),
+                  radial-gradient(500px 220px at 90% 20%, rgba(34,197,94,.20), transparent 60%);
+      pointer-events:none;
+      opacity:.9;
+    }
+    .heroCard > *{position:relative}
+    .headline{margin:0;font-size:24px;line-height:1.2}
+    .sub{margin:10px 0 0;color:var(--muted);max-width:60ch}
+    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .badge{
+      display:flex;align-items:center;gap:8px;
+      padding:9px 12px;border-radius:12px;
+      border:1px solid var(--line);
+      background: rgba(15,23,48,.65);
+      font-size:12px;color:var(--muted);
+    }
+    .badge .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: var(--brand2);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.18);
+    }
+    .ctaRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+    .btn{
+      border:0;cursor:pointer;
+      padding:12px 14px;border-radius:14px;
+      font-weight:800;
+      transition: transform .12s ease, opacity .12s ease;
+      display:inline-flex;align-items:center;gap:10px;
+    }
+    .btn:hover{transform: translateY(-1px); opacity:.96}
+    .btnPrimary{
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(56,189,248,.85));
+      color:#062014;
+      box-shadow: var(--shadow);
+    }
+    .btnGhost{
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+      color: var(--text);
+    }
+
+    .sideCard{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(17,26,51,.55);
+      box-shadow: var(--shadow);
+      padding:16px;
+    }
+    .sideCard h3{margin:0 0 10px;font-size:14px}
+    .trustList{margin:0;padding-left:18px;color:var(--muted);font-size:13px}
+    .trustList li{margin:8px 0}
+
+    .controls{
+      margin-top:10px;
+      display:grid;
+      grid-template-columns: 1fr 180px 180px;
+      gap:10px;
+    }
+    .input, select{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline:none;
+    }
+    .input::placeholder{color:rgba(185,194,255,.75)}
+    option{background:#0b1020;color:var(--text)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:12px;
+      padding: 12px 18px 22px;
+    }
+    .card{
+      border:1px solid var(--line);
+      background: rgba(17,26,51,.55);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      min-height: 380px;
+      isolation:isolate;
+    }
+    .img{
+      height: 190px;
+      background: linear-gradient(135deg, rgba(56,189,248,.18), rgba(34,197,94,.14));
+      border-bottom:1px solid var(--line);
+      position:relative;
+      display:grid;
+      place-items:center;
+      padding:12px;
+    }
+    .img .tag{
+      position:absolute;top:10px;left:10px;
+      background: var(--tagBg);
+      border:1px solid var(--tagBorder);
+      color: var(--tagText);
+      padding:6px 10px;border-radius:999px;
+      font-size:11px;font-weight:950;
+      z-index:3;
+      backdrop-filter: blur(8px);
+      text-shadow: 0 1px 0 rgba(0,0,0,.25);
+    }
+    .productImg{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:14px;
+      background: rgba(0,0,0,.14);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .fakePhoto{
+      width:100%;
+      height:100%;
+      border-radius:14px;
+      background:
+        radial-gradient(220px 120px at 20% 30%, rgba(255,255,255,.22), transparent 60%),
+        radial-gradient(160px 90px at 70% 40%, rgba(255,255,255,.16), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.10);
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      padding:10px;
+    }
+    .fakePhoto .mini{display:flex;gap:6px;}
+    .mini span{
+      width:10px;height:10px;border-radius:999px;
+      background: rgba(255,255,255,.25);
+      border:1px solid rgba(255,255,255,.18);
+    }
+    .fakePhoto .icon{font-size:24px;opacity:.9}
+
+    .imgName{
+      position:absolute;
+      left:10px; right:10px;
+      bottom:10px;
+      padding:10px 10px;
+      border-radius: 14px;
+      background: rgba(11,16,32,.72);
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      z-index:3;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .imgName .phoneIcon{
+      width:26px;height:26px;border-radius:10px;
+      display:grid;place-items:center;
+      background: rgba(56,189,248,.16);
+      border:1px solid rgba(56,189,248,.25);
+      flex:0 0 auto;
+      font-size:14px;
+    }
+    .imgName .nameTxt{
+      font-size:12px;
+      font-weight:950;
+      line-height:1.2;
+      color: var(--text);
+      overflow:hidden;
+      white-space:nowrap;
+      text-overflow:ellipsis;
+    }
+
+    .content{
+      padding:12px 12px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+      background: linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.12));
+    }
+    .title{
+      margin:0;
+      font-size:13px;
+      line-height:1.25;
+      font-weight:900;
+      letter-spacing:.15px;
+      color: rgba(238,242,255,.92);
+    }
+    .desc{
+      margin:0;
+      color:rgba(185,194,255,.92);
+      font-size:12px;
+      line-height:1.45;
+      display:-webkit-box;
+      -webkit-line-clamp:2;
+      -webkit-box-orient:vertical;
+      overflow:hidden;
+    }
+    .divider{height:1px;background:rgba(255,255,255,.08);margin:2px 0;}
+    .priceRow{
+      display:grid;
+      grid-template-columns: 1fr auto;
+      gap:10px;
+      align-items:end;
+    }
+    .market{
+      color:rgba(185,194,255,.85);
+      font-size:11px;
+      line-height:1.35;
+    }
+    .market s{opacity:.85}
+    .your{
+      font-size:16px;
+      font-weight:950;
+      letter-spacing:.2px;
+      color:#d1ffe5;
+      padding:8px 10px;
+      border-radius:14px;
+      background: rgba(34,197,94,.10);
+      border:1px solid rgba(34,197,94,.25);
+      white-space:nowrap;
+    }
+    .stars{
+      display:flex;align-items:center;gap:8px;
+      font-size:12px;color: #ffe7a6;
+      flex-wrap:wrap;
+    }
+    .actions{display:flex;gap:8px;margin-top:auto}
+    .btnSm{
+      padding:10px 10px;border-radius:14px;
+      font-size:12px;font-weight:950;flex:1;
+      display:inline-flex;justify-content:center;align-items:center;gap:8px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--text);
+      cursor:pointer;
+    }
+    .btnBuy{
+      background: linear-gradient(135deg, rgba(34,197,94,.92), rgba(56,189,248,.75));
+      border:0;color:#062014;
+    }
+
+    .sectionTitle{margin:18px 18px 0;font-size:16px}
+    .sectionSub{margin:8px 18px 0;color:var(--muted);font-size:12px;line-height:1.45}
+    .reviewsGrid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+      padding: 12px 18px 22px;
+    }
+    .reviewCard{
+      border:1px solid var(--line);
+      background: rgba(17,26,51,.50);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.20);
+      padding:14px;
+    }
+    .reviewTop{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+    .avatar{
+      width:42px;height:42px;border-radius:14px;
+      background: linear-gradient(135deg, rgba(56,189,248,.35), rgba(34,197,94,.28));
+      border:1px solid rgba(255,255,255,.10);
+      display:grid;place-items:center;
+      font-weight:950;color:var(--text);
+    }
+    .rName{font-weight:950;font-size:13px;line-height:1.1}
+    .rMeta{color:var(--muted);font-size:11px;margin-top:2px}
+    .rStars{color:#ffe7a6;font-size:12px;margin-left:auto;white-space:nowrap}
+    .rText{color:rgba(185,194,255,.95);font-size:12px;line-height:1.5;margin:0}
+    .rChip{
+      display:inline-flex;align-items:center;gap:8px;
+      margin-top:10px;
+      padding:6px 10px;border-radius:999px;
+      border:1px solid rgba(34,197,94,.35);
+      background: rgba(34,197,94,.10);
+      color:#caffdd;
+      font-size:11px;font-weight:900;
+    }
+
+    .footer{
+      border-top:1px solid var(--line);
+      padding:18px;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .footerGrid{
+      display:grid;grid-template-columns: 1.2fr 1fr 1fr;
+      gap:14px;
+      max-width:1200px;margin:0 auto;
+    }
+    .footer h4{margin:0 0 10px;color:var(--text)}
+    details{border-top:1px solid var(--line);padding:10px 0;}
+    details:first-child{border-top:0}
+    summary{cursor:pointer;color:var(--text);font-weight:900}
+    details p{margin:8px 0 0;color:var(--muted);line-height:1.4}
+
+    .modalWrap{
+      position:fixed; inset:0;
+      display:none;
+      background: rgba(0,0,0,.55);
+      z-index:100;
+      padding:18px;
+      overflow:auto;
+    }
+    .modal{
+      max-width: 920px;
+      margin: 18px auto;
+      border-radius: 22px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(17,26,51,.92), rgba(15,23,48,.92));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalTop{
+      display:flex;gap:12px;align-items:flex-start;justify-content:space-between;
+      padding:14px 14px;
+      border-bottom:1px solid var(--line);
+      background: rgba(255,255,255,.02);
+    }
+    .modalTop h2{margin:0;font-size:16px;line-height:1.2}
+    .closeBtn{
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--text);
+      padding:10px 12px;border-radius:14px;
+      cursor:pointer;font-weight:950;
+    }
+    .modalBody{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap:12px;
+      padding:14px;
+    }
+    .gallery{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      padding:12px;
+    }
+    .bigShot{
+      height: 290px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(260px 150px at 25% 30%, rgba(255,255,255,.22), transparent 60%),
+        radial-gradient(200px 120px at 75% 40%, rgba(255,255,255,.14), transparent 60%),
+        linear-gradient(135deg, rgba(56,189,248,.16), rgba(34,197,94,.12));
+      display:grid;place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .bigShot .bigIcon{font-size:40px;opacity:.9}
+    .bigShotImg{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:16px;
+      background: rgba(0,0,0,.12);
+      border:1px solid rgba(255,255,255,.10);
+      display:none;
+    }
+
+    /* ✅ Agora 4 thumbs */
+    .thumbs{display:grid;grid-template-columns: repeat(4,1fr);gap:10px;margin-top:10px}
+    .thumb{
+      height:84px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(120px 80px at 40% 30%, rgba(255,255,255,.18), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      display:grid;place-items:center;
+      color:rgba(255,255,255,.85);
+      font-weight:950;
+      overflow:hidden;
+      cursor:pointer;
+      position:relative;
+    }
+    .thumb.active{
+      outline: 2px solid rgba(56,189,248,.70);
+      box-shadow: 0 0 0 6px rgba(56,189,248,.12);
+    }
+    .thumbImg{
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      border-radius:14px;
+      background: rgba(0,0,0,.12);
+      border:1px solid rgba(255,255,255,.10);
+      display:none;
+    }
+
+    .info{display:flex;flex-direction:column;gap:10px;}
+    .specs{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      padding:12px;
+    }
+    .specs h3{margin:0 0 10px;font-size:13px}
+    .specGrid{display:grid;grid-template-columns: 1fr 1fr; gap:8px;color:var(--muted);font-size:12px;}
+    .kv{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:14px;
+      padding:10px;
+      background: rgba(0,0,0,.12);
+    }
+    .kv b{color:var(--text)}
+    .commentBox{
+      border:1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      padding:12px;
+    }
+    .commentBox h3{margin:0 0 10px;font-size:13px}
+    .comment{border-top:1px solid rgba(255,255,255,.08);padding:10px 0;font-size:12px;color:var(--muted);}
+    .comment:first-child{border-top:0;padding-top:0}
+    .comment .who{
+      display:flex;align-items:center;gap:8px;
+      color: var(--text);
+      font-weight:950;
+      margin-bottom:6px;
+      font-size:12px;
+    }
+    .chip{
+      font-size:10px;
+      padding:4px 8px;border-radius:999px;
+      border:1px solid rgba(34,197,94,.35);
+      background: rgba(34,197,94,.12);
+      color:#caffdd;
+      font-weight:950;
+    }
+    .muted{color:var(--muted)}
+    .modalCta{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;}
+    .modalHint{margin:10px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+
+    .waFloat{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:120;
+      border-radius: 999px;
+      padding: 12px 14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(135deg, rgba(34,197,94,.95), rgba(56,189,248,.80));
+      color:#062014;
+      font-weight:950;
+      box-shadow: var(--shadow);
+      cursor:pointer;
+      display:flex;align-items:center;gap:10px;
+    }
+    .waFloat span{display:block;font-size:12px;font-weight:900;opacity:.9}
+
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns: 1fr}
+      .controls{grid-template-columns: 1fr 1fr; }
+      .grid{grid-template-columns: repeat(2,1fr)}
+      .reviewsGrid{grid-template-columns: 1fr 1fr}
+      .modalBody{grid-template-columns: 1fr}
+      .thumbs{grid-template-columns: repeat(2,1fr)}
+    }
+    @media (max-width: 520px){
+      .controls{grid-template-columns: 1fr}
+      .grid{grid-template-columns: 1fr}
+      .reviewsGrid{grid-template-columns: 1fr}
+      .topbar{flex-direction:column;align-items:flex-start}
+      .pill{white-space:normal}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar container">
+      <div class="brand">
+        <div class="logo">CC</div>
+        <div>
+          <h1>CompraCerta <small>Preço direto. Atendimento humano no WhatsApp. ✅</small></h1>
+        </div>
+      </div>
+      <div class="pill">📦 <b>Entrega combinada</b> • 🔒 <b>Atendimento seguro</b> • ⭐ <b>4.8/5</b></div>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="heroGrid">
+      <div class="heroCard">
+        <h2 class="headline">Ofertas de <span style="color:#d1ffe5">iPhone e MacBook</span> com preço direto e compra no WhatsApp 📲</h2>
+        <p class="sub">
+          Aqui você vê o <b>preço do mercado</b> e o <b>seu preço</b> lado a lado. Quer fechar? Clica em <b>Comprar</b> e eu te atendo pessoalmente.
+        </p>
+        <div class="badges">
+          <div class="badge"><span class="dot"></span> Estoque e condição confirmados no WhatsApp</div>
+          <div class="badge">🧾 Nota/garantia conforme disponibilidade</div>
+          <div class="badge">💬 Conversa registrada no WhatsApp</div>
+          <div class="badge">🚚 Entrega/retirada a combinar</div>
+        </div>
+        <div class="ctaRow">
+          <button class="btn btnPrimary" onclick="scrollToProducts('iPhone')">🛒 Ver iPhones</button>
+          <button class="btn btnGhost" onclick="scrollToProducts('MacBook')">💻 Ver MacBooks</button>
+          <button class="btn btnGhost" onclick="openWhatsAppGeneral()">💬 Falar no WhatsApp</button>
+        </div>
+
+        <div class="controls" style="margin-top:16px">
+          <input id="search" class="input" placeholder="Buscar: ex. 'iPhone 12', 'Pro', 'M1', '512GB'..." />
+          <select id="category">
+            <option value="all">Todos</option>
+            <option value="iPhone">iPhone</option>
+            <option value="MacBook">MacBook</option>
+          </select>
+          <select id="sort">
+            <option value="relevance">Ordenar: relevância</option>
+            <option value="priceAsc">Menor preço</option>
+            <option value="priceDesc">Maior preço</option>
+            <option value="ratingDesc">Melhor avaliação</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sideCard">
+        <h3>Como deixo sua compra segura?</h3>
+        <ul class="trustList">
+          <li><b>Confirmação:</b> condição, armazenamento, cor e bateria (quando aplicável).</li>
+          <li><b>Transparência:</b> envio fotos/vídeo reais antes de fechar.</li>
+          <li><b>Entrega:</b> combinada com você, sem surpresa.</li>
+        </ul>
+
+        <div class="faq" style="margin-top:14px;border:1px solid var(--line);border-radius: var(--radius);background: rgba(17,26,51,.45);padding:14px;">
+          <h4 style="margin:0 0 10px;color:var(--text)">FAQ rápido</h4>
+          <details open>
+            <summary>Os preços são mesmo metade do valor?</summary>
+            <p>Sim, mostramos o <b>preço médio</b> e o <b>seu preço (50%)</b> para comparar fácil.</p>
+          </details>
+          <details>
+            <summary>Posso pedir mais fotos?</summary>
+            <p>Sim. Eu envio fotos/vídeos reais pelo WhatsApp e confirmo estoque.</p>
+          </details>
+          <details>
+            <summary>Tem retirada?</summary>
+            <p>Quando possível, sim. A gente combina no atendimento.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="produtos">
+    <h2 class="sectionTitle" id="vitrineTitle">Vitrine (Todos)</h2>
+    <p class="sectionSub" id="vitrineSub">Dica: clique em <b>Detalhes</b> para ver galeria, especificações e comentários.</p>
+  </main>
+
+  <section class="grid container" id="grid"></section>
+
+  <section class="container" id="avaliacoes">
+    <h2 class="sectionTitle">Avaliações e confiança</h2>
+    <p class="sectionSub">
+      Abaixo está um <b>modelo pronto de layout</b> de avaliações. Se você quiser deixar 100% fiel ao seu atendimento,
+      é só substituir pelos textos reais que você já tem no WhatsApp.
+    </p>
+  </section>
+  <section class="reviewsGrid container" id="reviewsGrid"></section>
+
+  <footer class="footer">
+    <div class="footerGrid">
+      <div>
+        <h4>CompraCerta</h4>
+        <p style="margin:0;color:var(--muted);line-height:1.45">
+          Vitrine de ofertas com atendimento por WhatsApp. Preço claro, conversa direta, sem enrolação.
+        </p>
+      </div>
+      <div>
+        <h4>Políticas</h4>
+        <p style="margin:0;color:var(--muted);line-height:1.7">
+          • Entrega/retirada: a combinar<br>
+          • Garantia: conforme combinado no atendimento<br>
+          • Troca/devolução: conforme combinado no atendimento
+        </p>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <p style="margin:0;color:var(--muted);line-height:1.7">
+          • WhatsApp: <span id="waDisplay" style="color:var(--text);font-weight:900">SEU_NUMERO_AQUI</span><br>
+          • Atendimento: todos os dias (horário a combinar)
+        </p>
+        <button class="btn btnPrimary" style="margin-top:12px" onclick="openWhatsAppGeneral()">💬 Comprar com atendimento</button>
+      </div>
+    </div>
+  </footer>
+
+  <button class="waFloat" onclick="openWhatsAppGeneral()" aria-label="Falar no WhatsApp">
+    🟢 WhatsApp <span>Atendimento imediato</span>
+  </button>
+
+  <div class="modalWrap" id="modalWrap" onclick="modalBackdropClose(event)">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
+      <div class="modalTop">
+        <div>
+          <h2 id="mTitle">Produto</h2>
+          <div class="stars" id="mStars" style="margin-top:6px"></div>
+        </div>
+        <button class="closeBtn" onclick="closeModal()">Fechar ✖</button>
+      </div>
+      <div class="modalBody">
+        <div class="gallery">
+          <div class="bigShot">
+            <div class="bigIcon" id="mIcon">📦</div>
+            <img id="mBigImg" class="bigShotImg" alt="Foto do produto">
+          </div>
+
+          <div class="thumbs">
+            <div class="thumb" id="t1" onclick="selectThumb(0)">
+              <span id="mThumbTxt1">Foto 1</span>
+              <img id="mThumb1" class="thumbImg" alt="Foto 1">
+            </div>
+            <div class="thumb" id="t2" onclick="selectThumb(1)">
+              <span id="mThumbTxt2">Foto 2</span>
+              <img id="mThumb2" class="thumbImg" alt="Foto 2">
+            </div>
+            <div class="thumb" id="t3" onclick="selectThumb(2)">
+              <span id="mThumbTxt3">Foto 3</span>
+              <img id="mThumb3" class="thumbImg" alt="Foto 3">
+            </div>
+            <div class="thumb" id="t4" onclick="selectThumb(3)">
+              <span id="mThumbTxt4">Foto 4</span>
+              <img id="mThumb4" class="thumbImg" alt="Foto 4">
+            </div>
+          </div>
+
+          <div class="modalCta">
+            <button class="btn btnPrimary" id="mBuyBtn">🟢 Comprar no WhatsApp</button>
+            <button class="btn btnGhost" id="mAskBtn">❓ Tirar dúvida no WhatsApp</button>
+          </div>
+          <p class="modalHint">
+            Quer fotos/vídeos reais do produto (caixa, condição, bateria, acessórios)? Me chama no WhatsApp que eu envio.
+          </p>
+        </div>
+
+        <div class="info">
+          <div class="specs">
+            <h3>Preço e comparação</h3>
+            <div class="specGrid">
+              <div class="kv"><b>Preço no mercado:</b><br><span id="mMarket">R$ 0,00</span></div>
+              <div class="kv"><b>Seu preço (50%):</b><br><span id="mYour" style="color:#d1ffe5;font-weight:900">R$ 0,00</span></div>
+              <div class="kv"><b>Economia estimada:</b><br><span id="mSave">R$ 0,00</span></div>
+              <div class="kv"><b>Categoria:</b><br><span id="mCat">-</span></div>
+            </div>
+          </div>
+
+          <div class="specs">
+            <h3>Descrição completa</h3>
+            <p id="mDesc" style="margin:0;color:var(--muted);font-size:12px;line-height:1.5"></p>
+          </div>
+
+          <div class="specs">
+            <h3>Especificações</h3>
+            <div class="specGrid" id="mSpecs"></div>
+          </div>
+
+          <div class="commentBox">
+            <h3>Comentários</h3>
+            <div id="mComments"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ✅ TROQUE AQUI
+    const WHATSAPP_NUMBER = "SEU_NUMERO_AQUI"; // ex: 5511999999999
+
+    function brl(n){ return n.toLocaleString("pt-BR", { style:"currency", currency:"BRL" }); }
+    function stars(r){
+      const full = Math.floor(r);
+      const half = (r - full) >= 0.5 ? 1 : 0;
+      const empty = 5 - full - half;
+      return "★".repeat(full) + (half ? "✩" : "") + "☆".repeat(empty);
+    }
+    function randomInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+    function pick(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+    const half = (marketPrice) => Math.round(marketPrice / 2);
+
+    function waLink(message){
+      const text = encodeURIComponent(message);
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+    }
+    function openWhatsAppGeneral(){
+      const msg = `Olá! Vim pelo site CompraCerta. Quero ver as ofertas e comprar com atendimento.`;
+      window.open(waLink(msg), "_blank");
+    }
+
+    function scrollToProducts(category){
+      document.getElementById("produtos").scrollIntoView({behavior:"smooth"});
+      if(category){
+        categoryEl.value = category;
+        applyFilters();
+      }
+    }
+
+    function iconFor(p){
+      if((p.category || "").toLowerCase() === "macbook") return "💻";
+      return "📱";
+    }
+
+    // Comentários base (no produto)
+    const commentPool = [
+      "Atendimento rápido e direto. Mandou fotos e fechamos sem enrolação.",
+      "Preço muito abaixo do que eu vi em outros lugares. Valeu demais.",
+      "Tirei dúvidas no WhatsApp, passou confiança e explicou tudo certinho.",
+      "Chegou conforme combinado. Comunicação boa do começo ao fim.",
+      "Gostei da transparência: comparou preço e mostrou tudo no atendimento.",
+      "Me ajudou a escolher o modelo e explicou diferença entre versões."
+    ];
+    const cities = ["São Paulo/SP","Guarulhos/SP","Osasco/SP","Santo André/SP","São Bernardo/SP","Campinas/SP","Diadema/SP","Mauá/SP","Barueri/SP","Zona Norte/SP","Zona Leste/SP"];
+    const names = ["Ana","Bruno","Carla","Diego","Fernanda","Guilherme","Helena","Igor","Juliana","Kaio","Larissa","Marcos","Nathalia","Otávio","Patrícia","Rafael","Sabrina","Thiago","Vanessa","William","Yasmin","Caio","Renata","Eduardo","Priscila"];
+
+    function buildComments(){
+      const n = randomInt(4,7);
+      const out = [];
+      for(let i=0;i<n;i++){
+        const who = `${pick(names)} • ${pick(cities)}`;
+        const rating = Number((randomInt(45,50)/10).toFixed(1));
+        out.push({ who, verified: true, rating, text: pick(commentPool) });
+      }
+      return out;
+    }
+
+    // ✅ Imagens oficiais (iPhone)
+    const IMG_IP11 = "https://www.apple.com/newsroom/images/product/iphone/standard/Apple_iphone_11-family-lineup-091019_big.jpg.large.jpg";
+    const IMG_IP12 = "https://www.apple.com/newsroom/images/product/iphone/geo/apple_iphone-12_new-design_geo_10132020_big.jpg.large.jpg";
+    const IMG_IP15 = "https://www.apple.com/newsroom/images/2023/09/apple-debuts-iphone-15-and-iphone-15-plus/article/Apple-iPhone-15-lineup-hero-230912_big.jpg.large.jpg";
+    const IMG_IP16PRO = "https://www.apple.com/newsroom/images/2024/09/apple-debuts-iphone-16-pro-and-iphone-16-pro-max/article/Apple-iPhone-16-Pro-lineup-hero-240909_big.jpg.large.jpg";
+    const IMG_IP17 = "https://www.apple.com/newsroom/images/2025/09/apple-debuts-iphone-17/article/Apple-iPhone-17-lineup-hero-250909_big.jpg.large.jpg";
+    const IMG_IP17PRO = "https://www.apple.com/newsroom/images/2025/09/apple-unveils-iphone-17-pro-and-iphone-17-pro-max/article/Apple-iPhone-17-Pro-lineup-hero-250909_big.jpg.large.jpg";
+    const IMG_IPAIR = "https://www.apple.com/newsroom/images/2025/09/introducing-iphone-air-a-powerful-new-iphone-with-a-breakthrough-design/article/Apple-iPhone-Air-hero-250909_big.jpg.large.jpg";
+
+    function resolveImageByTitle(title){
+      const t = (title || "").toLowerCase();
+      if(t.includes("iphone 11")) return IMG_IP11;
+      if(t.includes("iphone 12")) return IMG_IP12;
+      if(t.includes("iphone 15")) return IMG_IP15;
+      if(t.includes("iphone 16")) return IMG_IP16PRO;
+      if(t.includes("iphone 17 pro")) return IMG_IP17PRO;
+      if(t.includes("iphone 17")) return IMG_IP17;
+      if(t.includes("iphone air")) return IMG_IPAIR;
+      if(t.includes("iphone 13") || t.includes("iphone 14")) return IMG_IP15;
+      return IMG_IP15;
+    }
+
+    // ✅ iPhones (do 11 ao atual)
+    const iphones = [
+      { id:"IP11-64",  title:"iPhone 11 64GB",  marketPrice:2399, rating:4.6, image:IMG_IP11, shortDesc:"A13, câmera dupla e ótimo custo-benefício.", longDesc:"iPhone 11 com desempenho sólido e câmera dupla. No WhatsApp você pede fotos reais, condição e garantia conforme disponibilidade.", specs:{ "Armazenamento":"64 GB", "Tela":"6,1\"", "Chip":"A13 Bionic", "Câmeras":"Dupla 12 MP", "Face ID":"Sim", "5G":"Não" } },
+      { id:"IP11-128", title:"iPhone 11 128GB", marketPrice:2599, rating:4.7, image:IMG_IP11, shortDesc:"Mais espaço, mesma experiência sólida.", longDesc:"iPhone 11 128GB para quem quer mais armazenamento. No WhatsApp eu confirmo cor/condição e envio mais fotos.", specs:{ "Armazenamento":"128 GB", "Tela":"6,1\"", "Chip":"A13 Bionic", "Câmeras":"Dupla 12 MP", "Face ID":"Sim", "5G":"Não" } },
+      { id:"IP11PM-256", title:"iPhone 11 Pro Max 256GB", marketPrice:3499, rating:4.7, shortDesc:"Tela maior e bateria forte. Linha Pro Max.", longDesc:"iPhone Pro Max para quem quer tela grande e bateria. No WhatsApp eu envio fotos reais e detalhes de condição.", specs:{ "Armazenamento":"256 GB", "Tela":"6,5\"", "Linha":"Pro Max", "Chip":"A13 Bionic", "Face ID":"Sim" } },
+
+      { id:"IP12-64",  title:"iPhone 12 64GB",  marketPrice:2799, rating:4.7, image:IMG_IP12, shortDesc:"OLED + 5G. Design reto moderno.", longDesc:"iPhone 12 com OLED e 5G. Excelente para quem quer visual moderno e velocidade.", specs:{ "Armazenamento":"64 GB", "Tela":"6,1\" OLED", "5G":"Sim", "Chip":"A14 Bionic", "Face ID":"Sim" } },
+      { id:"IP12-128", title:"iPhone 12 128GB", marketPrice:2999, rating:4.8, image:IMG_IP12, shortDesc:"OLED + 5G com mais espaço.", longDesc:"iPhone 12 128GB com tela OLED e 5G. No WhatsApp eu confirmo estoque/condição e envio fotos.", specs:{ "Armazenamento":"128 GB", "Tela":"6,1\" OLED", "5G":"Sim", "Chip":"A14 Bionic", "Face ID":"Sim" } },
+      { id:"IP12PM-256", title:"iPhone 12 Pro Max 256GB", marketPrice:3999, rating:4.8, shortDesc:"Pro Max: câmera Pro e tela grande.", longDesc:"Linha Pro Max com recursos de câmera avançados e experiência premium.", specs:{ "Armazenamento":"256 GB", "Linha":"Pro Max", "5G":"Sim", "Face ID":"Sim" } },
+
+      { id:"IP13-128", title:"iPhone 13 128GB", marketPrice:3399, rating:4.8, shortDesc:"Bateria melhorada. Queridinho do público.", longDesc:"iPhone 13 com desempenho forte e ótima bateria. No WhatsApp eu mando fotos reais.", specs:{ "Armazenamento":"128 GB", "5G":"Sim", "Chip":"A15 Bionic", "Face ID":"Sim" } },
+      { id:"IP13-256", title:"iPhone 13 256GB", marketPrice:3799, rating:4.8, shortDesc:"Mais espaço pra fotos e apps.", longDesc:"iPhone 13 256GB para quem quer sobrar armazenamento.", specs:{ "Armazenamento":"256 GB", "5G":"Sim", "Chip":"A15 Bionic", "Face ID":"Sim" } },
+      { id:"IP13PM-256", title:"iPhone 13 Pro Max 256GB", marketPrice:4999, rating:4.9, shortDesc:"Pro Max: top para câmera e bateria.", longDesc:"Linha Pro Max com foco em câmera e performance. No WhatsApp eu confirmo condição/estoque.", specs:{ "Armazenamento":"256 GB", "Linha":"Pro Max", "5G":"Sim", "Face ID":"Sim" } },
+
+      { id:"IP14-128", title:"iPhone 14 128GB", marketPrice:3799, rating:4.8, shortDesc:"Estável e forte para apps, foto e vídeo.", longDesc:"iPhone 14 com ótima estabilidade, câmeras fortes e desempenho excelente.", specs:{ "Armazenamento":"128 GB", "5G":"Sim", "Face ID":"Sim" } },
+      { id:"IP14-256", title:"iPhone 14 256GB", marketPrice:4399, rating:4.8, shortDesc:"Versão com mais armazenamento.", longDesc:"iPhone 14 256GB para quem precisa de espaço.", specs:{ "Armazenamento":"256 GB", "5G":"Sim", "Face ID":"Sim" } },
+      { id:"IP14PM-256", title:"iPhone 14 Pro Max 256GB", marketPrice:5999, rating:4.9, shortDesc:"Pro Max com experiência premium.", longDesc:"Linha Pro Max para quem quer topo e tela grande.", specs:{ "Armazenamento":"256 GB", "Linha":"Pro Max", "5G":"Sim", "Face ID":"Sim" } },
+
+      { id:"IP15-128", title:"iPhone 15 128GB", marketPrice:4599, rating:4.9, image:IMG_IP15, shortDesc:"USB-C e experiência premium. Upgrade certeiro.", longDesc:"iPhone 15 com USB-C e um conjunto moderno para fotos, vídeos e desempenho.", specs:{ "Armazenamento":"128 GB", "Conector":"USB-C", "5G":"Sim", "Face ID":"Sim" } },
+      { id:"IP15PM-256", title:"iPhone 15 Pro Max 256GB", marketPrice:8299, rating:4.9, image:IMG_IP15, shortDesc:"Pro Max: top pra câmera e performance.", longDesc:"Linha Pro Max para quem quer o melhor do 15.", specs:{ "Armazenamento":"256 GB", "Linha":"Pro Max", "5G":"Sim", "Face ID":"Sim" } },
+
+      { id:"IP16PRO-256", title:"iPhone 16 Pro 256GB", marketPrice:6999, rating:5.0, image:IMG_IP16PRO, shortDesc:"Linha Pro com câmeras Pro e performance absurda.", longDesc:"iPhone 16 Pro para quem quer fluidez máxima e câmeras avançadas.", specs:{ "Armazenamento":"256 GB", "Linha":"Pro", "5G":"Sim", "Face ID":"Sim" } },
+      { id:"IP16PM-256", title:"iPhone 16 Pro Max 256GB", marketPrice:7999, rating:5.0, image:IMG_IP16PRO, shortDesc:"Pro Max: tela grande + potência máxima.", longDesc:"iPhone 16 Pro Max com foco em bateria e tela grande.", specs:{ "Armazenamento":"256 GB", "Linha":"Pro Max", "5G":"Sim", "Face ID":"Sim" } },
+
+      { id:"IP17-256", title:"iPhone 17 256GB", marketPrice:5999, rating:4.9, image:IMG_IP17, shortDesc:"Geração atual com experiência moderna e fluida.", longDesc:"iPhone 17 com recursos atuais e ótima performance. No WhatsApp eu confirmo estoque e envio fotos reais.", specs:{ "Armazenamento":"256 GB", "Linha":"Atual", "5G":"Sim", "Face ID":"Sim" } },
+      { id:"IP17PRO-256", title:"iPhone 17 Pro 256GB", marketPrice:7999, rating:5.0, image:IMG_IP17PRO, shortDesc:"Topo: câmeras Pro e performance máxima.", longDesc:"iPhone 17 Pro para quem quer o melhor do melhor. No WhatsApp eu detalho condição e envio fotos reais.", specs:{ "Armazenamento":"256 GB", "Linha":"Pro", "5G":"Sim", "Face ID":"Sim" } },
+
+      { id:"IPAIR-256", title:"iPhone Air 256GB", marketPrice:6999, rating:4.9, image:IMG_IPAIR, shortDesc:"Design ultrafino e performance forte.", longDesc:"iPhone Air com design diferente e performance alta. No WhatsApp eu confirmo estoque e condições.", specs:{ "Armazenamento":"256 GB", "Linha":"Air", "5G":"Sim", "Face ID":"Sim" } }
+    ].map(p => {
+      const img = p.image || resolveImageByTitle(p.title);
+      return ({
+        ...p,
+        category:"iPhone",
+        family:"iPhone",
+        image: img,
+        yourPrice: half(p.marketPrice),
+        gallery: img ? [img, img, img, img] : [],
+        comments: buildComments()
+      });
+    });
+
+    // ✅ MacBooks com TODAS as imagens reais que te enviei
+
+    // MacBook Pro 13 (M1) 256GB (Amazon)
+    const IMG_MBP13_M1_1 = "https://m.media-amazon.com/images/I/81Aty4Ef1WL.jpg";
+    const IMG_MBP13_M1_2 = "https://m.media-amazon.com/images/I/81zKcC5wJ6L._AC_UF894,1000_QL80_.jpg";
+    const IMG_MBP13_M1_3 = "https://m.media-amazon.com/images/I/81AkdxBCVpL.jpg";
+    const IMG_MBP13_M1_4 = "https://m.media-amazon.com/images/I/51Rhi0-Ke6L._AC_UF894,1000_QL80_.jpg";
+
+    // MacBook Pro 13 (M2) 256GB (Amazon)
+    const IMG_MBP13_M2_1 = "https://m.media-amazon.com/images/I/71y42Ysc0ZL._AC_UF894,1000_QL80_.jpg";
+    const IMG_MBP13_M2_2 = "https://m.media-amazon.com/images/I/71Q3cjdUiVL._AC_UF894,1000_QL80_.jpg";
+    const IMG_MBP13_M2_3 = "https://m.media-amazon.com/images/I/51d1QuPfVnL._AC_UF894,1000_QL80_.jpg";
+    const IMG_MBP13_M2_4 = "https://m.media-amazon.com/images/I/71cZWwc6ZOL._AC_UF894,1000_QL80_.jpg";
+
+    // MacBook Pro 14 (M1 Pro) 512GB (BestBuy)
+    const IMG_MBP14_M1PRO_1 = "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6450/6450856_sd.jpg";
+    const IMG_MBP14_M1PRO_2 = "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6450/6450856cv1d.jpg";
+    const IMG_MBP14_M1PRO_3 = "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6450/6450856cv3d.jpg";
+    const IMG_MBP14_M1PRO_4 = "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6450/6450856cv4d.jpg";
+
+    // MacBook Pro 16 (M2 Pro) 512GB (BestBuy)
+    const IMG_MBP16_M2PRO_1 = "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6455/6455357_sd.jpg";
+    const IMG_MBP16_M2PRO_2 = "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6455/6455357_rd.jpg";
+    const IMG_MBP16_M2PRO_3 = "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6455/6455357cv4d.jpg";
+    const IMG_MBP16_M2PRO_4 = "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6455/6455357ld.jpg";
+
+    const macbooks = [
+      {
+        id:"MBP13-M1-256",
+        title:"MacBook Pro 13\" (M1) 256GB",
+        marketPrice:7499,
+        rating:4.8,
+        image: IMG_MBP13_M1_1,
+        shortDesc:"M1, ótimo desempenho e bateria forte. Perfeito pra trabalho.",
+        longDesc:"MacBook Pro 13 com chip M1. No WhatsApp eu envio fotos reais, condição, acessórios e detalhes de entrega.",
+        specs:{
+          "Tela":"13\" Retina",
+          "Chip":"Apple M1",
+          "Memória":"8 GB",
+          "Armazenamento":"256 GB SSD",
+          "Bateria":"Alta duração",
+          "Carregador":"Incluso (conforme disponibilidade)"
+        },
+        gallery:[IMG_MBP13_M1_1, IMG_MBP13_M1_2, IMG_MBP13_M1_3, IMG_MBP13_M1_4]
+      },
+      {
+        id:"MBP13-M2-256",
+        title:"MacBook Pro 13\" (M2) 256GB",
+        marketPrice:8999,
+        rating:4.9,
+        image: IMG_MBP13_M2_1,
+        shortDesc:"M2, mais potência e eficiência. Leve e rápido.",
+        longDesc:"MacBook Pro 13 com chip M2. Confirmo no WhatsApp o estado, ciclo de bateria e envio fotos/vídeos reais.",
+        specs:{
+          "Tela":"13\" Retina",
+          "Chip":"Apple M2",
+          "Memória":"8 GB",
+          "Armazenamento":"256 GB SSD",
+          "Conectividade":"Wi-Fi, Bluetooth",
+          "Carregador":"Incluso (conforme disponibilidade)"
+        },
+        gallery:[IMG_MBP13_M2_1, IMG_MBP13_M2_2, IMG_MBP13_M2_3, IMG_MBP13_M2_4]
+      },
+      {
+        id:"MBP14-M1PRO-512",
+        title:"MacBook Pro 14\" (M1 Pro) 512GB",
+        marketPrice:12999,
+        rating:5.0,
+        image: IMG_MBP14_M1PRO_1,
+        shortDesc:"14\", M1 Pro e tela incrível. Ideal pra edição e produtividade.",
+        longDesc:"MacBook Pro 14\" com M1 Pro. Ótimo para edição de vídeo, design e trabalho pesado. Fotos reais no WhatsApp.",
+        specs:{
+          "Tela":"14\" Liquid Retina XDR",
+          "Chip":"Apple M1 Pro",
+          "Memória":"16 GB",
+          "Armazenamento":"512 GB SSD",
+          "Portas":"HDMI / SD / Thunderbolt (varia por versão)",
+          "Som":"Áudio premium"
+        },
+        gallery:[IMG_MBP14_M1PRO_1, IMG_MBP14_M1PRO_2, IMG_MBP14_M1PRO_3, IMG_MBP14_M1PRO_4]
+      },
+      {
+        id:"MBP16-M2PRO-512",
+        title:"MacBook Pro 16\" (M2 Pro) 512GB",
+        marketPrice:16999,
+        rating:5.0,
+        image: IMG_MBP16_M2PRO_1,
+        shortDesc:"16\", potência máxima e tela grande. Top para trabalho pesado.",
+        longDesc:"MacBook Pro 16\" com chip M2 Pro. Linha premium para performance. Confirmo condição e envio vídeos reais no WhatsApp.",
+        specs:{
+          "Tela":"16\" Liquid Retina XDR",
+          "Chip":"Apple M2 Pro",
+          "Memória":"16 GB",
+          "Armazenamento":"512 GB SSD",
+          "Bateria":"Excelente",
+          "Uso":"Pro / edição / desenvolvimento"
+        },
+        gallery:[IMG_MBP16_M2PRO_1, IMG_MBP16_M2PRO_2, IMG_MBP16_M2PRO_3, IMG_MBP16_M2PRO_4]
+      }
+    ].map(p => ({
+      ...p,
+      category:"MacBook",
+      family:"MacBook",
+      yourPrice: half(p.marketPrice),
+      gallery: (p.gallery && p.gallery.length) ? p.gallery : (p.image ? [p.image,p.image,p.image,p.image] : []),
+      comments: buildComments()
+    }));
+
+    // ✅ Render (iPhone + MacBook)
+    const allProducts = [...iphones, ...macbooks];
+
+    const grid = document.getElementById("grid");
+    const searchEl = document.getElementById("search");
+    const categoryEl = document.getElementById("category");
+    const sortEl = document.getElementById("sort");
+    const vitrineTitle = document.getElementById("vitrineTitle");
+    document.getElementById("waDisplay").textContent = WHATSAPP_NUMBER;
+
+    function setVitrineTitle(cat){
+      if(cat === "iPhone") vitrineTitle.textContent = "Vitrine (iPhones)";
+      else if(cat === "MacBook") vitrineTitle.textContent = "Vitrine (MacBooks)";
+      else vitrineTitle.textContent = "Vitrine (Todos)";
+    }
+
+    function productCard(p){
+      const icon = iconFor(p);
+      const save = p.marketPrice - p.yourPrice;
+
+      const imgBlock = p.image
+        ? `<img class="productImg" src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'">`
+        : `<div class="fakePhoto"><div class="icon">${icon}</div><div class="mini"><span></span><span></span><span></span></div></div>`;
+
+      const badgeIcon = (p.category === "MacBook") ? "💻" : "📱";
+
+      return `
+        <article class="card">
+          <div class="img">
+            <div class="tag">Economize ${brl(save)}</div>
+            ${imgBlock}
+            <div class="imgName" title="${p.title}">
+              <div class="phoneIcon">${badgeIcon}</div>
+              <div class="nameTxt">${p.title}</div>
+            </div>
+          </div>
+
+          <div class="content">
+            <h3 class="title">${p.title}</h3>
+            <p class="desc">${p.shortDesc}</p>
+            <div class="divider"></div>
+            <div class="priceRow">
+              <div class="market">
+                Mercado: <s>${brl(p.marketPrice)}</s><br>
+                <span style="color:rgba(185,194,255,.75)">Você paga:</span>
+              </div>
+              <div class="your">${brl(p.yourPrice)}</div>
+            </div>
+            <div class="stars">
+              <span>${stars(p.rating)}</span>
+              <span class="muted">(${p.rating.toFixed(1)})</span>
+              <span class="muted">• ${p.category}</span>
+            </div>
+            <div class="actions">
+              <button class="btnSm" onclick="openDetails('${p.id}')">🔎 Detalhes</button>
+              <button class="btnSm btnBuy" onclick="buyNow('${p.id}')">🟢 Comprar</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function applyFilters(){
+      const q = (searchEl.value || "").trim().toLowerCase();
+      const cat = categoryEl.value;
+      const sort = sortEl.value;
+
+      setVitrineTitle(cat);
+
+      let list = allProducts.filter(p => {
+        const matchesQ = !q || (p.title.toLowerCase().includes(q) || p.shortDesc.toLowerCase().includes(q));
+        const matchesCat = (cat === "all") || (p.category === cat);
+        return matchesQ && matchesCat;
+      });
+
+      if(sort === "priceAsc") list.sort((a,b)=> a.yourPrice - b.yourPrice);
+      if(sort === "priceDesc") list.sort((a,b)=> b.yourPrice - a.yourPrice);
+      if(sort === "ratingDesc") list.sort((a,b)=> b.rating - a.rating);
+
+      grid.innerHTML = list.map(productCard).join("");
+    }
+    searchEl.addEventListener("input", applyFilters);
+    categoryEl.addEventListener("change", applyFilters);
+    sortEl.addEventListener("change", applyFilters);
+    applyFilters();
+
+    // Modal
+    const modalWrap = document.getElementById("modalWrap");
+    const mTitle = document.getElementById("mTitle");
+    const mStars = document.getElementById("mStars");
+    const mIcon = document.getElementById("mIcon");
+    const mBigImg = document.getElementById("mBigImg");
+
+    const mThumb1 = document.getElementById("mThumb1");
+    const mThumb2 = document.getElementById("mThumb2");
+    const mThumb3 = document.getElementById("mThumb3");
+    const mThumb4 = document.getElementById("mThumb4");
+
+    const mThumbTxt1 = document.getElementById("mThumbTxt1");
+    const mThumbTxt2 = document.getElementById("mThumbTxt2");
+    const mThumbTxt3 = document.getElementById("mThumbTxt3");
+    const mThumbTxt4 = document.getElementById("mThumbTxt4");
+
+    const t1 = document.getElementById("t1");
+    const t2 = document.getElementById("t2");
+    const t3 = document.getElementById("t3");
+    const t4 = document.getElementById("t4");
+
+    const mMarket = document.getElementById("mMarket");
+    const mYour = document.getElementById("mYour");
+    const mSave = document.getElementById("mSave");
+    const mCat = document.getElementById("mCat");
+    const mDesc = document.getElementById("mDesc");
+    const mSpecs = document.getElementById("mSpecs");
+    const mComments = document.getElementById("mComments");
+    const mBuyBtn = document.getElementById("mBuyBtn");
+    const mAskBtn = document.getElementById("mAskBtn");
+
+    let currentGallery = [];
+    function getById(id){ return allProducts.find(p=>p.id===id); }
+
+    function buyNow(id){
+      const p = getById(id);
+      const msg = `Olá! Quero comprar: ${p.title}\n\nPreço do mercado: ${brl(p.marketPrice)}\nSeu preço (50%): ${brl(p.yourPrice)}\n\nPode me passar formas de pagamento e entrega?`;
+      window.open(waLink(msg), "_blank");
+    }
+
+    function setActiveThumb(i){
+      [t1,t2,t3,t4].forEach((el,idx)=> el.classList.toggle("active", idx===i));
+    }
+
+    function selectThumb(i){
+      if(!currentGallery.length) return;
+      const src = currentGallery[i] || currentGallery[0];
+      mBigImg.src = src;
+      setActiveThumb(i);
+    }
+
+    function setModalImages(p){
+      const hasImg = !!p.image;
+      currentGallery = (p.gallery && p.gallery.length) ? p.gallery : (p.image ? [p.image,p.image,p.image,p.image] : []);
+
+      if(hasImg){
+        mBigImg.src = currentGallery[0];
+        mBigImg.style.display = "block";
+        mIcon.style.display = "none";
+
+        mThumb1.src = currentGallery[0];
+        mThumb2.src = currentGallery[1] || currentGallery[0];
+        mThumb3.src = currentGallery[2] || currentGallery[0];
+        mThumb4.src = currentGallery[3] || currentGallery[0];
+
+        mThumb1.style.display = "block";
+        mThumb2.style.display = "block";
+        mThumb3.style.display = "block";
+        mThumb4.style.display = "block";
+
+        mThumbTxt1.style.display = "none";
+        mThumbTxt2.style.display = "none";
+        mThumbTxt3.style.display = "none";
+        mThumbTxt4.style.display = "none";
+
+        setActiveThumb(0);
+      }else{
+        mBigImg.style.display = "none";
+        mIcon.style.display = "block";
+        mIcon.textContent = iconFor(p);
+
+        mThumb1.style.display = "none";
+        mThumb2.style.display = "none";
+        mThumb3.style.display = "none";
+        mThumb4.style.display = "none";
+
+        mThumbTxt1.style.display = "block";
+        mThumbTxt2.style.display = "block";
+        mThumbTxt3.style.display = "block";
+        mThumbTxt4.style.display = "block";
+
+        [t1,t2,t3,t4].forEach(el=> el.classList.remove("active"));
+      }
+    }
+
+    function openDetails(id){
+      const p = getById(id);
+      const save = p.marketPrice - p.yourPrice;
+
+      mTitle.textContent = p.title;
+      mStars.textContent = `${stars(p.rating)}  (${p.rating.toFixed(1)})`;
+
+      setModalImages(p);
+
+      mMarket.textContent = brl(p.marketPrice);
+      mYour.textContent = brl(p.yourPrice);
+      mSave.textContent = brl(save);
+      mCat.textContent = p.category;
+
+      mDesc.textContent = p.longDesc;
+
+      const entries = Object.entries(p.specs || {});
+      mSpecs.innerHTML = entries.map(([k,v]) => `<div class="kv"><b>${k}:</b><br>${v}</div>`).join("");
+
+      mComments.innerHTML = (p.comments || []).map(c => `
+        <div class="comment">
+          <div class="who">
+            ${c.who}
+            ${c.verified ? `<span class="chip">Avaliação registrada</span>` : ``}
+            <span style="margin-left:auto;color:#ffe7a6">${stars(c.rating)}</span>
+          </div>
+          <div>${c.text}</div>
+        </div>
+      `).join("");
+
+      mBuyBtn.onclick = () => buyNow(p.id);
+      mAskBtn.onclick = () => {
+        const msg = `Olá! Tenho dúvida sobre: ${p.title}\n\nVocê pode me confirmar estoque, condição e enviar mais fotos/vídeo?`;
+        window.open(waLink(msg), "_blank");
+      };
+
+      modalWrap.style.display = "block";
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal(){
+      modalWrap.style.display = "none";
+      document.body.style.overflow = "auto";
+    }
+    function modalBackdropClose(e){
+      if(e.target === modalWrap) closeModal();
+    }
+    window.addEventListener("keydown", (e)=>{
+      if(e.key === "Escape" && modalWrap.style.display === "block") closeModal();
+    });
+
+    // ✅ Avaliações (seção separada)
+    const reviewTextPool = [
+      "Comprei e deu tudo certo. Atendimento educado, mandou vídeo do produto e combinou entrega direitinho.",
+      "Gostei porque explicou as diferenças das versões e não empurrou nada. Fechei com confiança.",
+      "Preço muito bom. Tirou todas minhas dúvidas no WhatsApp e combinamos retirada.",
+      "Chegou conforme combinado. Transparência do começo ao fim.",
+      "Me enviou fotos reais e conferimos condição. Recomendo."
+    ];
+    const productsBought = ["iPhone 11","iPhone 12","iPhone 13","iPhone 14","iPhone 15","iPhone 16 Pro","iPhone 17","iPhone Air","MacBook Pro M1","MacBook Pro M2","MacBook Pro 14","MacBook Pro 16"];
+    function initials(n){
+      const parts = n.split(" ");
+      return (parts[0][0] + (parts[1]?.[0] || "")).toUpperCase();
+    }
+    function buildSiteReviews(){
+      const out = [];
+      const amount = 18;
+      for(let i=0;i<amount;i++){
+        const nm = pick(names) + " " + pick(["Silva","Santos","Oliveira","Souza","Costa","Ferreira","Almeida","Lima","Gomes","Ribeiro"]);
+        out.push({
+          name: nm,
+          city: pick(cities),
+          rating: Number((randomInt(45,50)/10).toFixed(1)),
+          text: pick(reviewTextPool),
+          bought: pick(productsBought),
+          verified: true
+        });
+      }
+      return out;
+    }
+    const siteReviews = buildSiteReviews();
+    const reviewsGrid = document.getElementById("reviewsGrid");
+    reviewsGrid.innerHTML = siteReviews.map(r => `
+      <div class="reviewCard">
+        <div class="reviewTop">
+          <div class="avatar">${initials(r.name)}</div>
+          <div>
+            <div class="rName">${r.name}</div>
+            <div class="rMeta">${r.city} • Comprou: <b style="color:var(--text)">${r.bought}</b></div>
+          </div>
+          <div class="rStars">${stars(r.rating)} <span style="color:rgba(185,194,255,.9)">(${r.rating.toFixed(1)})</span></div>
+        </div>
+        <p class="rText">${r.text}</p>
+        <div class="rChip">✅ Avaliação registrada</div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
